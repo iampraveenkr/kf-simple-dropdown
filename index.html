@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter"
+      rel="stylesheet"
+    />
+    <style>
+      select.form-control {
+        display: inline;
+        font-family: "Inter";
+        font-weight: 400;
+      }
+    </style>
+  </head>
+  <body>
+    <div style="display: flex; padding-left: 145px; float: right">
+      <select
+        id="OptionSelect"
+        class="form-control selectpicker"
+        style="
+          text-align: left;
+          padding: 8px 12px;
+          border-radius: 6px;
+          font-size: 10px;
+          width: 130px;
+          border-color: #f7f8fa;
+          background: #f7f8fa;
+          margin-right: 5px;
+        "
+      ></select>
+    </div>
+
+    <script src="https://unpkg.com/@kissflow/lowcode-client-sdk@latest/dist/kfsdk.umd.js"></script>
+    <script src="jquery.min.js"></script>
+
+    <script>
+      async function reportRefresh() {
+        const optionSelect = document.getElementById("OptionSelect");
+
+        const options = ["Tangible Assets", "Intangible Assets"];
+        for (const optionValue of options) {
+          const option = document.createElement("option");
+          option.value = optionValue;
+          option.textContent = optionValue;
+          optionSelect.appendChild(option);
+        }
+
+        optionSelect.value = "Tangible Assets";
+        optionSelect.style.display = "inline-flex";
+
+        optionSelect.addEventListener("change", async function () {
+          const tangible_reoprt = await kf.app.page.getComponent(
+            "AnalyticsChartReport_5Xj1p-YlM4"
+            
+          );
+          const intangible_reoprt = await kf.app.page.getComponent(
+            "ChartReport_xadNlUBPng"
+          );
+          const selectedValue = optionSelect.value;
+
+          if (selectedValue === "Tangible Assets") {
+            console.log("Selected: Tangible");
+            intangible_reoprt.hide();
+            tangible_reoprt.show();
+          } else if (selectedValue === "Intangible Assets") {
+            console.log("Selected: Intangible");
+            intangible_reoprt.show();
+            tangible_reoprt.hide();
+          }
+        });
+      }
+
+      window.onload = async function () {
+        kf = await window.kf.initialise();
+        await reportRefresh();
+      };
+    </script>
+  </body>
+</html>
